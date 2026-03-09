@@ -1,0 +1,600 @@
+/* === RESET & BASE === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #f0fdf4;
+  color: #1a1a2e;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* === HEADER === */
+.app-header {
+  text-align: center;
+  padding: 1.5rem 0 1rem;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  color: #166534;
+}
+
+.app-header p {
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+/* === MES SELETOR (HEADER) === */
+.mes-seletor {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+}
+
+.mes-btn {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.mes-btn.ativo {
+  background: #166534;
+  color: white;
+  border-color: #166534;
+}
+
+.mes-btn:hover:not(.ativo) {
+  border-color: #16a34a;
+  color: #166534;
+}
+
+/* === TABS === */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  border-bottom: 2px solid #d1d5db;
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  color: #6b7280;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.tab-btn.ativo {
+  border-bottom-color: #16a34a;
+  color: #166534;
+  font-weight: 600;
+}
+
+.tab-btn:hover {
+  color: #166534;
+}
+
+/* === PAINEL SAZONAL === */
+.painel-sazonal {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  border-left: 4px solid;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  margin-bottom: 0.5rem;
+}
+
+.estacao-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.estacao-emoji {
+  font-size: 2rem;
+}
+
+.estacao-header h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.1rem;
+}
+
+.estacao-nome {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.alertas {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.alerta {
+  padding: 0.5rem 0.8rem;
+  background: #f8fafc;
+  border-left: 3px solid;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+}
+
+/* === FILTROS === */
+.filtros {
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.busca-input {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  flex: 1;
+  min-width: 180px;
+}
+
+.busca-input:focus {
+  outline: none;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15);
+}
+
+.filtros-grupo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filtros-grupo label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.filtros-botoes {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.filtro-btn {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filtro-btn.ativo {
+  background: #16a34a;
+  color: white;
+  border-color: #16a34a;
+}
+
+.filtro-btn:hover:not(.ativo) {
+  border-color: #16a34a;
+}
+
+.mes-select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.filtro-check {
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+/* === PLANT CARDS === */
+.plantas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.planta-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s, box-shadow 0.15s;
+  cursor: default;
+}
+
+.planta-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.planta-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.planta-emoji {
+  font-size: 2rem;
+}
+
+.planta-card-header h3 {
+  font-size: 1.1rem;
+  color: #166534;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  margin-right: 0.3rem;
+}
+
+.cat-hortaliça { background: #dcfce7; color: #166534; }
+.cat-erva { background: #dbeafe; color: #1e40af; }
+.cat-fruta { background: #fef3c7; color: #92400e; }
+.geada { background: #e0f2fe; color: #0369a1; }
+
+.planta-card-body {
+  font-size: 0.85rem;
+}
+
+.planta-info-row {
+  margin-bottom: 0.3rem;
+}
+
+.companheiras { color: #166534; }
+.antagonistas { color: #b91c1c; }
+
+.planta-dica {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #fffbeb;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: #713f12;
+}
+
+.sem-resultado {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
+}
+
+/* === CALENDAR TABLE === */
+.calendario {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.calendario h2 {
+  margin-bottom: 0.5rem;
+  color: #166534;
+}
+
+.calendario-legenda {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.8rem;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.semeadura { background: #16a34a; }
+.dot.transplante { background: #2563eb; }
+.dot.colheita { background: #ea580c; }
+
+.calendario-tabela-wrapper {
+  overflow-x: auto;
+}
+
+.calendario-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.calendario-tabela th,
+.calendario-tabela td {
+  padding: 0.4rem 0.3rem;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+
+.calendario-tabela thead th {
+  background: #f0fdf4;
+  font-weight: 600;
+  color: #166534;
+  position: sticky;
+  top: 0;
+}
+
+.mes-header {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mes-header:hover {
+  background: #dcfce7;
+}
+
+.mes-header.mes-ativo {
+  background: #16a34a;
+  color: white;
+}
+
+.planta-nome-cel {
+  text-align: left !important;
+  white-space: nowrap;
+  font-weight: 500;
+  min-width: 110px;
+}
+
+.cel-mes {
+  min-width: 38px;
+}
+
+.col-ativa {
+  background: #f0fdf4;
+}
+
+.marca {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  line-height: 16px;
+  font-weight: 700;
+  color: white;
+  margin: 0 1px;
+}
+
+.marca.semeadura { background: #16a34a; }
+.marca.transplante { background: #2563eb; }
+.marca.colheita { background: #ea580c; }
+
+/* === HORTA GRID === */
+.horta-grid-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.horta-grid-section h2 {
+  color: #166534;
+  margin-bottom: 0.3rem;
+}
+
+.horta-instrucao {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 0.8rem;
+}
+
+.horta-tamanho {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.7rem 1rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.horta-tamanho label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.horta-tamanho input[type="number"] {
+  width: 55px;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.horta-tamanho input[type="number"]:focus {
+  outline: none;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15);
+}
+
+.tamanho-x {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.tamanho-area {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #166534;
+  background: #dcfce7;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.horta-paleta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  max-height: 120px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.paleta-btn {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.paleta-btn.ativo {
+  background: #16a34a;
+  color: white;
+  border-color: #16a34a;
+}
+
+.paleta-btn:hover:not(.ativo) {
+  border-color: #16a34a;
+}
+
+.horta-grid {
+  display: grid;
+  gap: 4px;
+  margin: 0.5rem 0;
+}
+
+.horta-cell {
+  aspect-ratio: 1;
+  background: #f0fdf4;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.horta-cell:hover {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.horta-cell.conflito {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.horta-cell.boa {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.cell-emoji {
+  font-size: 1.5rem;
+}
+
+.cell-vazio {
+  width: 8px;
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 50%;
+}
+
+.btn-limpar {
+  margin-top: 0.8rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-limpar:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* === FOOTER === */
+.app-footer {
+  text-align: center;
+  padding: 1.5rem 0;
+  color: #9ca3af;
+  font-size: 0.8rem;
+  margin-top: 2rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 640px) {
+  .plantas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .horta-cell {
+    font-size: 0.8rem;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+  }
+}
